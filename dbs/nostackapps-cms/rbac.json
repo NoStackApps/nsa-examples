@@ -1,0 +1,31 @@
+{
+  "defaultRole": "viewer",
+  "roles": {
+    "admin": {
+      "capabilities": ["*:*", "view:*", "*"],
+      "filter": {}
+    },
+    "editor": {
+      "capabilities": [
+        "sites:list", "sites:get",
+        "pages:*", "layouts:*", "components:*",
+        "page_sections:*", "section_blocks:*",
+        "collections:list", "collections:get",
+        "collection_fields:list", "collection_fields:get",
+        "collection_items:*",
+        "assets:*",
+        "page_versions:*",
+        "settings:list", "settings:get",
+        "view:*"
+      ],
+      "filter": {}
+    },
+    "viewer": {
+      "capabilities": [
+        "*:list", "*:get",
+        "view:*"
+      ],
+      "filter": {}
+    }
+  }
+}

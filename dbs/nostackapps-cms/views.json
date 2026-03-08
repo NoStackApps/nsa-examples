@@ -1,0 +1,22 @@
+{
+  "published_pages": {
+    "description": "All published pages with site and layout info",
+    "query": "SELECT p.id, p.title, p.slug, p.full_path, p.page_type, s.name AS site_name, l.name AS layout_name FROM pages p LEFT JOIN sites s ON p.site_id = s.id LEFT JOIN layouts l ON p.layout_id = l.id WHERE p.status = 'published' AND p.__archived = false ORDER BY s.name, p.sort_order",
+    "roles": ["admin", "editor", "viewer"]
+  },
+  "page_structure": {
+    "description": "Page sections with component names, ordered for rendering",
+    "query": "SELECT ps.id, ps.page_id, p.title AS page_title, c.name AS component_name, c.category, ps.sort_order, ps.visibility FROM page_sections ps JOIN pages p ON ps.page_id = p.id JOIN components c ON ps.component_id = c.id WHERE ps.__archived = false ORDER BY ps.page_id, ps.sort_order",
+    "roles": ["admin", "editor"]
+  },
+  "collection_overview": {
+    "description": "Collections with field and item counts",
+    "query": "SELECT c.id, c.name, c.slug, s.name AS site_name, COUNT(DISTINCT cf.id) AS field_count, COUNT(DISTINCT ci.id) AS item_count FROM collections c LEFT JOIN sites s ON c.site_id = s.id LEFT JOIN collection_fields cf ON cf.collection_id = c.id LEFT JOIN collection_items ci ON ci.collection_id = c.id WHERE c.__archived = false GROUP BY c.id, c.name, c.slug, s.name",
+    "roles": ["admin", "editor", "viewer"]
+  },
+  "site_pages_by_user": {
+    "description": "Pages for a specific site, parameterized",
+    "query": "SELECT p.id, p.title, p.slug, p.status, p.page_type, p.sort_order FROM pages p WHERE p.site_id = '{{site_id}}' AND p.__archived = false ORDER BY p.sort_order",
+    "roles": ["admin", "editor", "viewer"]
+  }
+}

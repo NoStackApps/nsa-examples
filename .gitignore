@@ -1,0 +1,21 @@
+# Project-level config (contains project list)
+.nsaproject.json
+
+# Environment files
+.env*
+
+# Build output
+dist/
+
+# Dependencies
+node_modules/
+
+# clasp credentials
+.clasprc.json
+clasp_oauth.json
+
+# Lock/state files
+*.lock.json
+
+# Logs
+*.log

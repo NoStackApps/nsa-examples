@@ -1,0 +1,26 @@
+{
+  "name": "rbac-test",
+  "settings": {
+    "loggingVerbosity": 2,
+    "adminPanel": true
+  },
+  "authMode": "noAuth",
+  "environments": {
+    "dev": {
+      "driveFolderId": "",
+      "systemSpreadsheetId": "",
+      "instances": {
+        "__new__": {
+          "type": "read-write",
+          "deploymentId": ""
+        }
+      },
+      "ddlAdminKey": ""
+    },
+    "prod": {
+      "driveFolderId": "",
+      "systemSpreadsheetId": "",
+      "instances": {}
+    }
+  }
+}

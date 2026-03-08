@@ -1,0 +1,30 @@
+{
+  "name": "nostackapps-cms",
+  "settings": {
+    "loggingVerbosity": 2,
+    "adminPanel": true
+  },
+  "authMode": "request",
+  "features": {
+    "rbac": { "enabled": true },
+    "views": { "enabled": true }
+  },
+  "environments": {
+    "dev": {
+      "driveFolderId": "",
+      "systemSpreadsheetId": "",
+      "instances": {
+        "__new__": {
+          "type": "read-write",
+          "deploymentId": ""
+        }
+      },
+      "ddlAdminKey": ""
+    },
+    "prod": {
+      "driveFolderId": "",
+      "systemSpreadsheetId": "",
+      "instances": {}
+    }
+  }
+}

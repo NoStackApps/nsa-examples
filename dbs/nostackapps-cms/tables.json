@@ -1,0 +1,239 @@
+{
+  "users": {
+    "schema": {
+      "id": { "type": "string", "primaryKey": true, "required": true },
+      "email": { "type": "string", "required": true },
+      "name": { "type": "string", "required": true },
+      "role": { "type": "string", "required": true, "defaultValue": "viewer" },
+      "passphrase": { "type": "string" },
+      "avatar_url": { "type": "string" },
+      "status": { "type": "string", "defaultValue": "active" },
+      "__audit": { "type": "object" },
+      "__archived": { "type": "boolean", "defaultValue": false }
+    },
+    "idGenerator": "UUID",
+    "deleteMode": "soft"
+  },
+  "roles": {
+    "schema": {
+      "id": { "type": "string", "primaryKey": true, "required": true },
+      "name": { "type": "string", "required": true },
+      "description": { "type": "string" },
+      "is_default": { "type": "boolean", "defaultValue": false },
+      "__audit": { "type": "object" },
+      "__archived": { "type": "boolean", "defaultValue": false }
+    },
+    "idGenerator": "UUID",
+    "deleteMode": "soft"
+  },
+  "sites": {
+    "schema": {
+      "id": { "type": "string", "primaryKey": true, "required": true },
+      "name": { "type": "string", "required": true },
+      "slug": { "type": "string", "required": true },
+      "domain": { "type": "string" },
+      "favicon_url": { "type": "string" },
+      "global_css": { "type": "string", "prefixed": true },
+      "global_head_html": { "type": "string", "prefixed": true },
+      "global_footer_html": { "type": "string", "prefixed": true },
+      "meta_title": { "type": "string" },
+      "meta_description": { "type": "string" },
+      "og_image_url": { "type": "string" },
+      "settings": { "type": "string", "prefixed": true },
+      "status": { "type": "string", "defaultValue": "draft" },
+      "__audit": { "type": "object" },
+      "__archived": { "type": "boolean", "defaultValue": false }
+    },
+    "idGenerator": "UUID",
+    "deleteMode": "soft"
+  },
+  "pages": {
+    "schema": {
+      "id": { "type": "string", "primaryKey": true, "required": true },
+      "site_id": { "type": "string", "required": true, "foreignKey": "sites.id" },
+      "parent_page_id": { "type": "string", "foreignKey": "pages.id" },
+      "title": { "type": "string", "required": true },
+      "slug": { "type": "string", "required": true },
+      "full_path": { "type": "string" },
+      "page_type": { "type": "string", "required": true, "defaultValue": "static" },
+      "collection_id": { "type": "string", "foreignKey": "collections.id" },
+      "layout_id": { "type": "string", "foreignKey": "layouts.id" },
+      "seo_title": { "type": "string" },
+      "seo_description": { "type": "string" },
+      "og_image_url": { "type": "string" },
+      "head_html": { "type": "string", "prefixed": true },
+      "status": { "type": "string", "defaultValue": "draft" },
+      "sort_order": { "type": "number", "defaultValue": 0 },
+      "__audit": { "type": "object" },
+      "__archived": { "type": "boolean", "defaultValue": false }
+    },
+    "idGenerator": "UUID",
+    "deleteMode": "soft"
+  },
+  "layouts": {
+    "schema": {
+      "id": { "type": "string", "primaryKey": true, "required": true },
+      "site_id": { "type": "string", "required": true, "foreignKey": "sites.id" },
+      "name": { "type": "string", "required": true },
+      "slug": { "type": "string", "required": true },
+      "description": { "type": "string" },
+      "header_html": { "type": "string", "prefixed": true },
+      "footer_html": { "type": "string", "prefixed": true },
+      "wrapper_html": { "type": "string", "prefixed": true },
+      "css": { "type": "string", "prefixed": true },
+      "__audit": { "type": "object" },
+      "__archived": { "type": "boolean", "defaultValue": false }
+    },
+    "idGenerator": "UUID",
+    "deleteMode": "soft"
+  },
+  "components": {
+    "schema": {
+      "id": { "type": "string", "primaryKey": true, "required": true },
+      "site_id": { "type": "string", "required": true, "foreignKey": "sites.id" },
+      "name": { "type": "string", "required": true },
+      "slug": { "type": "string", "required": true },
+      "category": { "type": "string", "defaultValue": "general" },
+      "description": { "type": "string" },
+      "html_template": { "type": "string", "required": true, "prefixed": true },
+      "css": { "type": "string", "prefixed": true },
+      "props_schema": { "type": "string", "required": true, "prefixed": true },
+      "slots": { "type": "string", "prefixed": true },
+      "preview_image_url": { "type": "string" },
+      "is_global": { "type": "boolean", "defaultValue": false },
+      "__audit": { "type": "object" },
+      "__archived": { "type": "boolean", "defaultValue": false }
+    },
+    "idGenerator": "UUID",
+    "deleteMode": "soft"
+  },
+  "page_sections": {
+    "schema": {
+      "id": { "type": "string", "primaryKey": true, "required": true },
+      "page_id": { "type": "string", "required": true, "foreignKey": "pages.id" },
+      "component_id": { "type": "string", "required": true, "foreignKey": "components.id" },
+      "sort_order": { "type": "number", "required": true, "defaultValue": 0 },
+      "props_data": { "type": "string", "required": true, "prefixed": true },
+      "rendered_html": { "type": "string", "prefixed": true },
+      "visibility": { "type": "string", "defaultValue": "visible" },
+      "visibility_condition": { "type": "string", "prefixed": true },
+      "css_classes": { "type": "string" },
+      "collection_field_map": { "type": "string", "prefixed": true },
+      "__audit": { "type": "object" },
+      "__archived": { "type": "boolean", "defaultValue": false }
+    },
+    "idGenerator": "UUID",
+    "deleteMode": "soft"
+  },
+  "section_blocks": {
+    "schema": {
+      "id": { "type": "string", "primaryKey": true, "required": true },
+      "page_section_id": { "type": "string", "required": true, "foreignKey": "page_sections.id" },
+      "component_id": { "type": "string", "required": true, "foreignKey": "components.id" },
+      "slot_key": { "type": "string", "required": true },
+      "sort_order": { "type": "number", "required": true, "defaultValue": 0 },
+      "props_data": { "type": "string", "required": true, "prefixed": true },
+      "rendered_html": { "type": "string", "prefixed": true },
+      "visibility": { "type": "string", "defaultValue": "visible" },
+      "collection_field_map": { "type": "string", "prefixed": true },
+      "__audit": { "type": "object" },
+      "__archived": { "type": "boolean", "defaultValue": false }
+    },
+    "idGenerator": "UUID",
+    "deleteMode": "hard"
+  },
+  "collections": {
+    "schema": {
+      "id": { "type": "string", "primaryKey": true, "required": true },
+      "site_id": { "type": "string", "required": true, "foreignKey": "sites.id" },
+      "name": { "type": "string", "required": true },
+      "slug": { "type": "string", "required": true },
+      "description": { "type": "string" },
+      "item_name_singular": { "type": "string" },
+      "item_name_plural": { "type": "string" },
+      "__audit": { "type": "object" },
+      "__archived": { "type": "boolean", "defaultValue": false }
+    },
+    "idGenerator": "UUID",
+    "deleteMode": "soft"
+  },
+  "collection_fields": {
+    "schema": {
+      "id": { "type": "string", "primaryKey": true, "required": true },
+      "collection_id": { "type": "string", "required": true, "foreignKey": "collections.id" },
+      "name": { "type": "string", "required": true },
+      "slug": { "type": "string", "required": true },
+      "field_type": { "type": "string", "required": true },
+      "is_required": { "type": "boolean", "defaultValue": false },
+      "default_value": { "type": "string" },
+      "help_text": { "type": "string" },
+      "metadata": { "type": "string", "prefixed": true },
+      "sort_order": { "type": "number", "defaultValue": 0 },
+      "__audit": { "type": "object" },
+      "__archived": { "type": "boolean", "defaultValue": false }
+    },
+    "idGenerator": "UUID",
+    "deleteMode": "hard"
+  },
+  "collection_items": {
+    "schema": {
+      "id": { "type": "string", "primaryKey": true, "required": true },
+      "collection_id": { "type": "string", "required": true, "foreignKey": "collections.id" },
+      "name": { "type": "string", "required": true },
+      "slug": { "type": "string", "required": true },
+      "field_data": { "type": "string", "required": true, "prefixed": true },
+      "status": { "type": "string", "defaultValue": "draft" },
+      "published_at": { "type": "datetime", "outputFormat": "yyyy-MM-dd HH:mm:ss", "timezone": "UTC" },
+      "sort_order": { "type": "number", "defaultValue": 0 },
+      "__audit": { "type": "object" },
+      "__archived": { "type": "boolean", "defaultValue": false }
+    },
+    "idGenerator": "UUID",
+    "deleteMode": "soft"
+  },
+  "assets": {
+    "schema": {
+      "id": { "type": "string", "primaryKey": true, "required": true },
+      "site_id": { "type": "string", "required": true, "foreignKey": "sites.id" },
+      "file_name": { "type": "string", "required": true },
+      "file_url": { "type": "string", "required": true },
+      "file_type": { "type": "string", "required": true },
+      "file_size": { "type": "number" },
+      "alt_text": { "type": "string" },
+      "width": { "type": "number" },
+      "height": { "type": "number" },
+      "folder": { "type": "string", "defaultValue": "/" },
+      "__audit": { "type": "object" },
+      "__archived": { "type": "boolean", "defaultValue": false }
+    },
+    "idGenerator": "UUID",
+    "deleteMode": "soft"
+  },
+  "page_versions": {
+    "schema": {
+      "id": { "type": "string", "primaryKey": true, "required": true },
+      "page_id": { "type": "string", "required": true, "foreignKey": "pages.id" },
+      "version_num": { "type": "number", "required": true },
+      "snapshot": { "type": "string", "required": true, "prefixed": true },
+      "rendered_html": { "type": "string", "prefixed": true },
+      "published_at": { "type": "datetime", "outputFormat": "yyyy-MM-dd HH:mm:ss", "timezone": "UTC" },
+      "published_by": { "type": "string" },
+      "__audit": { "type": "object" },
+      "__archived": { "type": "boolean", "defaultValue": false }
+    },
+    "idGenerator": "UUID",
+    "deleteMode": "soft"
+  },
+  "settings": {
+    "schema": {
+      "id": { "type": "string", "primaryKey": true, "required": true },
+      "key": { "type": "string", "required": true },
+      "value": { "type": "string", "prefixed": true },
+      "description": { "type": "string" },
+      "__audit": { "type": "object" },
+      "__archived": { "type": "boolean", "defaultValue": false }
+    },
+    "idGenerator": "UUID",
+    "deleteMode": "soft"
+  }
+}

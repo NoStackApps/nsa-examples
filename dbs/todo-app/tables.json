@@ -1,0 +1,124 @@
+{
+  "users": {
+    "schema": {
+      "id": { "type": "string", "primaryKey": true, "required": true },
+      "email": { "type": "string", "required": true },
+      "name": { "type": "string", "required": true },
+      "avatar_url": { "type": "string" },
+      "status": { "type": "string", "defaultValue": "active" },
+      "__audit": { "type": "object" },
+      "__archived": { "type": "boolean", "defaultValue": false }
+    },
+    "idGenerator": "UUID",
+    "deleteMode": "soft"
+  },
+  "projects": {
+    "schema": {
+      "id": { "type": "string", "primaryKey": true, "required": true },
+      "name": { "type": "string", "required": true },
+      "key": { "type": "string", "required": true },
+      "description": { "type": "string" },
+      "color": { "type": "string", "defaultValue": "#4f46e5" },
+      "owner_id": { "type": "string", "foreignKey": "users.id" },
+      "status": { "type": "string", "defaultValue": "active" },
+      "iteration_length_days": { "type": "number", "defaultValue": 14 },
+      "sort_order": { "type": "number", "defaultValue": 0 },
+      "__audit": { "type": "object" },
+      "__archived": { "type": "boolean", "defaultValue": false }
+    },
+    "idGenerator": "UUID",
+    "deleteMode": "soft"
+  },
+  "epics": {
+    "schema": {
+      "id": { "type": "string", "primaryKey": true, "required": true },
+      "project_id": { "type": "string", "required": true, "foreignKey": "projects.id" },
+      "name": { "type": "string", "required": true },
+      "description": { "type": "string" },
+      "color": { "type": "string", "defaultValue": "#6366f1" },
+      "status": { "type": "string", "defaultValue": "active" },
+      "sort_order": { "type": "number", "defaultValue": 0 },
+      "__audit": { "type": "object" },
+      "__archived": { "type": "boolean", "defaultValue": false }
+    },
+    "idGenerator": "UUID",
+    "deleteMode": "soft"
+  },
+  "iterations": {
+    "schema": {
+      "id": { "type": "string", "primaryKey": true, "required": true },
+      "project_id": { "type": "string", "required": true, "foreignKey": "projects.id" },
+      "name": { "type": "string", "required": true },
+      "goal": { "type": "string" },
+      "start_date": { "type": "string", "required": true },
+      "end_date": { "type": "string", "required": true },
+      "status": { "type": "string", "defaultValue": "planned" },
+      "sort_order": { "type": "number", "defaultValue": 0 },
+      "__audit": { "type": "object" },
+      "__archived": { "type": "boolean", "defaultValue": false }
+    },
+    "idGenerator": "UUID",
+    "deleteMode": "soft"
+  },
+  "todos": {
+    "schema": {
+      "id": { "type": "string", "primaryKey": true, "required": true },
+      "project_id": { "type": "string", "required": true, "foreignKey": "projects.id" },
+      "iteration_id": { "type": "string", "foreignKey": "iterations.id" },
+      "epic_id": { "type": "string", "foreignKey": "epics.id" },
+      "title": { "type": "string", "required": true },
+      "description": { "type": "string" },
+      "status": { "type": "string", "defaultValue": "backlog" },
+      "priority": { "type": "string", "defaultValue": "medium" },
+      "assignee_id": { "type": "string", "foreignKey": "users.id" },
+      "due_date": { "type": "string" },
+      "story_points": { "type": "number", "defaultValue": 0 },
+      "sort_order": { "type": "number", "defaultValue": 0 },
+      "__audit": { "type": "object" },
+      "__archived": { "type": "boolean", "defaultValue": false }
+    },
+    "idGenerator": "UUID",
+    "deleteMode": "soft"
+  },
+  "options": {
+    "schema": {
+      "id": { "type": "string", "primaryKey": true, "required": true },
+      "category": { "type": "string", "required": true },
+      "value": { "type": "string", "required": true },
+      "label": { "type": "string", "required": true },
+      "color": { "type": "string" },
+      "icon": { "type": "string" },
+      "sort_order": { "type": "number", "defaultValue": 0 },
+      "__audit": { "type": "object" },
+      "__archived": { "type": "boolean", "defaultValue": false }
+    },
+    "idGenerator": "UUID",
+    "deleteMode": "soft"
+  },
+  "teams": {
+    "schema": {
+      "id": { "type": "string", "primaryKey": true, "required": true },
+      "project_id": { "type": "string", "required": true, "foreignKey": "projects.id" },
+      "name": { "type": "string", "required": true },
+      "description": { "type": "string" },
+      "color": { "type": "string", "defaultValue": "#6366f1" },
+      "sort_order": { "type": "number", "defaultValue": 0 },
+      "__audit": { "type": "object" },
+      "__archived": { "type": "boolean", "defaultValue": false }
+    },
+    "idGenerator": "UUID",
+    "deleteMode": "soft"
+  },
+  "team_members": {
+    "schema": {
+      "id": { "type": "string", "primaryKey": true, "required": true },
+      "team_id": { "type": "string", "required": true, "foreignKey": "teams.id" },
+      "user_id": { "type": "string", "required": true, "foreignKey": "users.id" },
+      "role": { "type": "string", "defaultValue": "member" },
+      "__audit": { "type": "object" },
+      "__archived": { "type": "boolean", "defaultValue": false }
+    },
+    "idGenerator": "UUID",
+    "deleteMode": "soft"
+  }
+}

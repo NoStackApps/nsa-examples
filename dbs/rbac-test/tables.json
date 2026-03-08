@@ -1,0 +1,45 @@
+{
+  "users": {
+    "spreadsheetId": "__new__",
+    "sheetName": "users",
+    "schema": {
+      "id": { "type": "string", "primaryKey": true, "required": true },
+      "email": { "type": "string", "required": true },
+      "name": { "type": "string", "required": true },
+      "role_id": { "type": "string", "foreignKey": "roles.id" },
+      "active": { "type": "boolean", "defaultValue": true },
+      "__audit": { "type": "object" },
+      "__archived": { "type": "boolean", "defaultValue": false }
+    },
+    "idGenerator": "UUID",
+    "deleteMode": "soft"
+  },
+  "roles": {
+    "spreadsheetId": "__new__",
+    "sheetName": "roles",
+    "schema": {
+      "id": { "type": "string", "primaryKey": true, "required": true },
+      "name": { "type": "string", "required": true },
+      "description": { "type": "string" },
+      "__audit": { "type": "object" },
+      "__archived": { "type": "boolean", "defaultValue": false }
+    },
+    "idGenerator": "UUID",
+    "deleteMode": "soft"
+  },
+  "permissions": {
+    "spreadsheetId": "__new__",
+    "sheetName": "permissions",
+    "schema": {
+      "id": { "type": "string", "primaryKey": true, "required": true },
+      "role_id": { "type": "string", "required": true, "foreignKey": "roles.id" },
+      "resource": { "type": "string", "required": true },
+      "action": { "type": "string", "required": true },
+      "allowed": { "type": "boolean", "defaultValue": true },
+      "__audit": { "type": "object" },
+      "__archived": { "type": "boolean", "defaultValue": false }
+    },
+    "idGenerator": "UUID",
+    "deleteMode": "soft"
+  }
+}

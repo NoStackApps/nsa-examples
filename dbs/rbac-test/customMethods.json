@@ -1,0 +1,6 @@
+{
+  "getStats": {
+    "handler": "getStats.ts",
+    "description": "Example — get row counts for all tables"
+  }
+}
